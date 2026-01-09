@@ -43,16 +43,16 @@
     </module>
     <!--文件中不允许含有tab符(\t)-->
     <module name="FileTabCharacter"/>
+    <!--每行字符数 (moved outside TreeWalker for checkstyle 10.x compatibility)-->
+    <module name="LineLength">
+        <property name="max" value="120"/>
+    </module>
 
     <module name="TreeWalker">
         <!--tab为4空格-->
         <property name="tabWidth" value="4"/>
 
         <!--######### Size Violations #########-->
-        <!--每行字符数-->
-        <module name="LineLength">
-            <property name="max" value="120"/>
-        </module>
         <!--内部类最大行数-->
         <module name="AnonInnerLength">
             <property name="max" value="20"/>
@@ -270,17 +270,13 @@
             5.可执行行数在两行以下的方法不写doc也不违反此规则(谷歌实践,可以节省一些配置的无聊注释)
         -->
         <module name="JavadocMethod">
-            <property name="scope" value="public"/>
+            <property name="accessModifiers" value="public"/>
             <property name="allowMissingParamTags" value="true"/>
-            <property name="allowMissingThrowsTags" value="true"/>
             <property name="allowMissingReturnTag" value="true"/>
             <property name="allowedAnnotations" value="Override, Test"/>
-            <property name="allowThrowsTagsForSubclasses" value="true"/>
-            <property name="minLineCount" value="2"/>
         </module>
         <!--javadoc注释中不能为空-->
         <module name="JavadocStyle">
-            <property name="scope" value="public"/>
             <property name="checkFirstSentence" value="false"/>
             <property name="checkEmptyJavadoc" value="true"/>
         </module>

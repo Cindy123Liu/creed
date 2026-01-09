@@ -18,8 +18,8 @@
     <description>Dependencies</description>
 
     <properties>
-        <java.version>1.8</java.version>
-        <maven.version>3.3.9</maven.version>
+        <java.version>21</java.version>
+        <maven.version>3.6.3</maven.version>
         <build.encoding>UTF-8</build.encoding>
         <!--workflow plugin-->
         <!--timeformat-->
@@ -30,56 +30,64 @@
         <!--compile encoding-->
         <maven.compiler.encoding>${build.encoding}</maven.compiler.encoding>
         <!--compile java version-->
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <!--main materials version-->
-        <spring.version>5.0.14.RELEASE</spring.version>
-        <spring-boot.version>2.0.9.RELEASE</spring-boot.version>
-        <spring-cloud.version>Finchley.SR4</spring-cloud.version>
-        <dubbo.version>2.6.4</dubbo.version>
-        <zookeeper.version>3.4.13</zookeeper.version>
-        <dubbo-spring-boot-starter.version>0.2.0</dubbo-spring-boot-starter.version>
-        <brave.version>5.4.3</brave.version>
-        <disruptor.version>3.4.2</disruptor.version>
-        <lombok.version>1.18.2</lombok.version>
-        <swagger.version>2.9.2</swagger.version>
-        <swagger-annotations.version>1.5.21</swagger-annotations.version>
-        <swagger-models.version>1.5.21</swagger-models.version>
+        <spring.version>6.1.1</spring.version>
+        <spring-boot.version>3.2.0</spring-boot.version>
+        <spring-cloud.version>2023.0.0</spring-cloud.version>
+        <dubbo.version>3.2.10</dubbo.version>
+        <zookeeper.version>3.9.1</zookeeper.version>
+        <dubbo-spring-boot-starter.version>3.2.10</dubbo-spring-boot-starter.version>
+        <brave.version>5.16.0</brave.version>
+        <disruptor.version>4.0.0</disruptor.version>
+        <lombok.version>1.18.30</lombok.version>
+        <springdoc.version>2.3.0</springdoc.version>
+        <!--legacy dependencies for sample modules (not compatible with Spring Boot 3, but needed for version management)-->
+        <swagger.version>1.6.14</swagger.version>
+        <springfox.version>3.0.0</springfox.version>
+        <joda-time.version>2.12.5</joda-time.version>
+        <groovy.version>4.0.17</groovy.version>
+        <!--legacy Spring Cloud Netflix (deprecated in Spring Cloud 2020+)-->
+        <spring-cloud-netflix-legacy.version>2.2.10.RELEASE</spring-cloud-netflix-legacy.version>
+        <spring-cloud-security-legacy.version>2.2.5.RELEASE</spring-cloud-security-legacy.version>
+        <spring-cloud-sleuth-legacy.version>2.2.8.RELEASE</spring-cloud-sleuth-legacy.version>
         <!--third party-->
-        <guava.version>20.0</guava.version>
-        <logstash-gelf.version>1.13.0</logstash-gelf.version>
-        <logstash-logback-encoder.version>5.3</logstash-logback-encoder.version>
+        <guava.version>32.1.3-jre</guava.version>
+        <logstash-gelf.version>1.15.1</logstash-gelf.version>
+        <logstash-logback-encoder.version>7.4</logstash-logback-encoder.version>
         <!--plugins version-->
         <!--default-->
-        <maven-clean-plugin.version>3.1.0</maven-clean-plugin.version>
-        <maven-resources-plugin.version>3.1.0</maven-resources-plugin.version>
-        <maven-compiler-plugin.version>3.8.0</maven-compiler-plugin.version>
-        <maven-surefire-plugin.version>2.22.0</maven-surefire-plugin.version>
-        <maven-jar-plugin.version>3.1.0</maven-jar-plugin.version>
-        <maven-install-plugin.version>2.5.2</maven-install-plugin.version>
-        <maven-deploy-plugin.version>2.8.2</maven-deploy-plugin.version>
+        <maven-clean-plugin.version>3.3.2</maven-clean-plugin.version>
+        <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
+        <maven-compiler-plugin.version>3.12.1</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.2.3</maven-surefire-plugin.version>
+        <maven-jar-plugin.version>3.3.0</maven-jar-plugin.version>
+        <maven-install-plugin.version>3.1.1</maven-install-plugin.version>
+        <maven-deploy-plugin.version>3.1.1</maven-deploy-plugin.version>
         <!--addition-->
-        <maven-archetype-plugin.version>3.0.1</maven-archetype-plugin.version>
-        <maven-surefire-report-plugin.version>2.22.0</maven-surefire-report-plugin.version>
-        <maven-site-plugin.version>3.7.1</maven-site-plugin.version>
-        <maven-source-plugin.version>3.0.1</maven-source-plugin.version>
-        <maven-javadoc-plugin.version>3.0.1</maven-javadoc-plugin.version>
-        <maven-enforcer-plugin.version>3.0.0-M2</maven-enforcer-plugin.version>
-        <maven-checkstyle-plugin.version>3.0.0</maven-checkstyle-plugin.version>
-        <maven-project-info-reports-plugin.version>3.0.0</maven-project-info-reports-plugin.version>
-        <maven-jxr-plugin.version>2.5</maven-jxr-plugin.version>
+        <maven-archetype-plugin.version>3.2.1</maven-archetype-plugin.version>
+        <maven-surefire-report-plugin.version>3.2.3</maven-surefire-report-plugin.version>
+        <maven-site-plugin.version>4.0.0-M13</maven-site-plugin.version>
+        <maven-source-plugin.version>3.3.0</maven-source-plugin.version>
+        <maven-javadoc-plugin.version>3.6.3</maven-javadoc-plugin.version>
+        <maven-enforcer-plugin.version>3.4.1</maven-enforcer-plugin.version>
+        <maven-checkstyle-plugin.version>3.3.1</maven-checkstyle-plugin.version>
+        <maven-project-info-reports-plugin.version>3.5.0</maven-project-info-reports-plugin.version>
+        <maven-jxr-plugin.version>3.3.2</maven-jxr-plugin.version>
         <!--third party-->
-        <duplicate-finder-maven-plugin.version>1.3.0</duplicate-finder-maven-plugin.version>
-        <flatten-maven-plugin.version>1.0.1</flatten-maven-plugin.version>
-        <dockerfile-maven-plugin.version>1.4.4</dockerfile-maven-plugin.version>
-        <findbugs-maven-plugin.version>3.0.5</findbugs-maven-plugin.version>
-        <jmeter-maven-plugin.version>2.7.0</jmeter-maven-plugin.version>
-        <taglist-maven-plugin.version>2.4</taglist-maven-plugin.version>
+        <duplicate-finder-maven-plugin.version>2.0.1</duplicate-finder-maven-plugin.version>
+        <flatten-maven-plugin.version>1.5.0</flatten-maven-plugin.version>
+        <dockerfile-maven-plugin.version>1.4.13</dockerfile-maven-plugin.version>
+        <spotbugs-maven-plugin.version>4.8.2.0</spotbugs-maven-plugin.version>
+        <jmeter-maven-plugin.version>3.8.0</jmeter-maven-plugin.version>
+        <taglist-maven-plugin.version>3.0.0</taglist-maven-plugin.version>
         <jdepend-maven-plugin.version>2.0</jdepend-maven-plugin.version>
-        <javancss-maven-plugin.version>2.1</javancss-maven-plugin.version>
-        <cobertura-maven-plugin.version>2.7</cobertura-maven-plugin.version>
-        <sourceforge.cobertura.version>2.1.1</sourceforge.cobertura.version>
-        <lombok-maven-plugin.version>1.18.0.0</lombok-maven-plugin.version>
+        <jacoco-maven-plugin.version>0.8.11</jacoco-maven-plugin.version>
+        <lombok-maven-plugin.version>1.18.20.0</lombok-maven-plugin.version>
+        <checkstyle.version>10.12.6</checkstyle.version>
+        <maven-pmd-plugin.version>3.21.2</maven-pmd-plugin.version>
+        <p3c-pmd.version>2.1.1</p3c-pmd.version>
     </properties>
 
     <dependencyManagement>
@@ -142,13 +150,13 @@
             </dependency>
             <!--dubbo-->
             <dependency>
-                <groupId>com.alibaba</groupId>
+                <groupId>org.apache.dubbo</groupId>
                 <artifactId>dubbo</artifactId>
                 <version>${dubbo.version}</version>
             </dependency>
-            <!--dubbo-spring-boot-starter alibaba version-->
+            <!--dubbo-spring-boot-starter apache version-->
             <dependency>
-                <groupId>com.alibaba.boot</groupId>
+                <groupId>org.apache.dubbo</groupId>
                 <artifactId>dubbo-spring-boot-starter</artifactId>
                 <version>${dubbo-spring-boot-starter.version}</version>
             </dependency>
@@ -175,36 +183,16 @@
                 <version>${lombok.version}</version>
                 <scope>provided</scope>
             </dependency>
-            <!--swagger-->
+            <!--springdoc-openapi (replacement for springfox-swagger)-->
             <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-swagger2</artifactId>
-                <version>${swagger.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>io.swagger</groupId>
-                        <artifactId>swagger-annotations</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <groupId>io.swagger</groupId>
-                        <artifactId>swagger-models</artifactId>
-                    </exclusion>
-                </exclusions>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.swagger</groupId>
-                <artifactId>swagger-annotations</artifactId>
-                <version>${swagger-annotations.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.swagger</groupId>
-                <artifactId>swagger-models</artifactId>
-                <version>${swagger-models.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-swagger-ui</artifactId>
-                <version>${swagger.version}</version>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
+                <version>${springdoc.version}</version>
             </dependency>
             <!--guava-->
             <dependency>
@@ -212,22 +200,73 @@
                 <artifactId>guava</artifactId>
                 <version>${guava.version}</version>
             </dependency>
-            <!--去除cobertura插件的logback依赖-->
+            <!--legacy dependencies for sample modules (not compatible with Spring Boot 3)-->
+            <!--swagger annotations-->
             <dependency>
-                <groupId>net.sourceforge.cobertura</groupId>
-                <artifactId>cobertura</artifactId>
-                <version>${sourceforge.cobertura.version}</version>
-                <scope>test</scope>
-                <exclusions>
-                    <exclusion>
-                        <groupId>ch.qos.logback</groupId>
-                        <artifactId>logback-classic</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <artifactId>tools</artifactId>
-                        <groupId>com.sun</groupId>
-                    </exclusion>
-                </exclusions>
+                <groupId>io.swagger</groupId>
+                <artifactId>swagger-annotations</artifactId>
+                <version>${swagger.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.swagger</groupId>
+                <artifactId>swagger-models</artifactId>
+                <version>${swagger.version}</version>
+            </dependency>
+            <!--springfox swagger-->
+            <dependency>
+                <groupId>io.springfox</groupId>
+                <artifactId>springfox-swagger2</artifactId>
+                <version>${springfox.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.springfox</groupId>
+                <artifactId>springfox-swagger-ui</artifactId>
+                <version>${springfox.version}</version>
+            </dependency>
+            <!--joda-time-->
+            <dependency>
+                <groupId>joda-time</groupId>
+                <artifactId>joda-time</artifactId>
+                <version>${joda-time.version}</version>
+            </dependency>
+            <!--groovy-->
+            <dependency>
+                <groupId>org.codehaus.groovy</groupId>
+                <artifactId>groovy</artifactId>
+                <version>${groovy.version}</version>
+            </dependency>
+            <!--legacy Spring Cloud Netflix components-->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-netflix-zuul</artifactId>
+                <version>${spring-cloud-netflix-legacy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-netflix-hystrix</artifactId>
+                <version>${spring-cloud-netflix-legacy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-netflix-ribbon</artifactId>
+                <version>${spring-cloud-netflix-legacy.version}</version>
+            </dependency>
+            <!--legacy Spring Cloud Security/OAuth2-->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-security</artifactId>
+                <version>${spring-cloud-security-legacy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-oauth2</artifactId>
+                <version>${spring-cloud-security-legacy.version}</version>
+            </dependency>
+            <!--legacy Spring Cloud Sleuth/Zipkin-->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-zipkin</artifactId>
+                <version>${spring-cloud-sleuth-legacy.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -359,11 +398,11 @@
                     <artifactId>maven-checkstyle-plugin</artifactId>
                     <version>${maven-checkstyle-plugin.version}</version>
                 </plugin>
-                <!--findbugs-->
+                <!--spotbugs (replacement for findbugs)-->
                 <plugin>
-                    <groupId>org.codehaus.mojo</groupId>
-                    <artifactId>findbugs-maven-plugin</artifactId>
-                    <version>${findbugs-maven-plugin.version}</version>
+                    <groupId>com.github.spotbugs</groupId>
+                    <artifactId>spotbugs-maven-plugin</artifactId>
+                    <version>${spotbugs-maven-plugin.version}</version>
                 </plugin>
                 <!--jmeter-->
                 <plugin>
@@ -402,51 +441,11 @@
                     <artifactId>jdepend-maven-plugin</artifactId>
                     <version>${jdepend-maven-plugin.version}</version>
                 </plugin>
-                <!--javancss-->
+                <!--jacoco cover report (replacement for cobertura)-->
                 <plugin>
-                    <groupId>org.codehaus.mojo</groupId>
-                    <artifactId>javancss-maven-plugin</artifactId>
-                    <version>${javancss-maven-plugin.version}</version>
-                </plugin>
-                <!--cobertura cover report-->
-                <plugin>
-                    <groupId>org.codehaus.mojo</groupId>
-                    <artifactId>cobertura-maven-plugin</artifactId>
-                    <version>${cobertura-maven-plugin.version}</version>
-                    <configuration>
-                        <encoding>${build.encoding}</encoding>
-                        <quiet>true</quiet>
-                        <formats>
-                            <format>xml</format>
-                            <format>html</format>
-                        </formats>
-                    </configuration>
-                    <!--去除cobertura插件的logback依赖-->
-                    <dependencies>
-                        <dependency>
-                            <groupId>net.sourceforge.cobertura</groupId>
-                            <artifactId>cobertura-runtime</artifactId>
-                            <version>${sourceforge.cobertura.version}</version>
-                            <type>pom</type>
-                            <exclusions>
-                                <exclusion>
-                                    <groupId>ch.qos.logback</groupId>
-                                    <artifactId>logback-classic</artifactId>
-                                </exclusion>
-                            </exclusions>
-                        </dependency>
-                        <dependency>
-                            <groupId>net.sourceforge.cobertura</groupId>
-                            <artifactId>cobertura</artifactId>
-                            <version>${sourceforge.cobertura.version}</version>
-                            <exclusions>
-                                <exclusion>
-                                    <groupId>ch.qos.logback</groupId>
-                                    <artifactId>logback-classic</artifactId>
-                                </exclusion>
-                            </exclusions>
-                        </dependency>
-                    </dependencies>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco-maven-plugin.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>

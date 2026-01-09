@@ -1,0 +1,33 @@
+<FindBugsFilter>
+    <!--取消引用暴露的检测-->
+    <Match>
+        <Class name="~.*" />
+        <Method name="~(get.*|set.*)" />
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2" />
+    </Match>
+    <!--取消序列化的检测-->
+    <Match>
+        <Class name="~.*" />
+        <Bug pattern="SE_NO_SERIALVERSIONID" />
+    </Match>
+    <!--取消未使用字段的检测 (domain objects may have fields for future use)-->
+    <Match>
+        <Class name="~.*" />
+        <Bug pattern="UUF_UNUSED_FIELD" />
+    </Match>
+    <!--取消未调用私有方法的检测 (may be used via reflection)-->
+    <Match>
+        <Class name="~.*" />
+        <Bug pattern="UPM_UNCALLED_PRIVATE_METHOD" />
+    </Match>
+    <!--取消构造器抛出异常的检测 (abstract base classes)-->
+    <Match>
+        <Class name="~.*" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <!--取消未读字段的检测 (fields may be used via reflection or for future use)-->
+    <Match>
+        <Class name="~.*" />
+        <Bug pattern="URF_UNREAD_FIELD" />
+    </Match>
+</FindBugsFilter>

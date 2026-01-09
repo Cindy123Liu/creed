@@ -16,10 +16,9 @@
 
 package com.geercode.creed.samples.controller;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,7 +34,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author jerryniu
  * @version 1.0.0
  */
-@Api(tags = "测试接口")
+@Tag(name = "测试接口")
 @Slf4j
 @RestController
 @RequestMapping("/say")
@@ -55,10 +54,9 @@ public class SayController {
      * @author jerryniu
      * @version 1.0.0
      */
-    @ApiOperation(value = "获取用户姓名", notes = "用用户ID获取用户姓名: 仅1和2有正确返回")
-    @ApiImplicitParam(name = "userNumber", value = "用户ID # Integer", required = true)
+    @Operation(summary = "获取用户姓名", description = "用用户ID获取用户姓名: 仅1和2有正确返回")
     @GetMapping("/getUserName")
-    public String getUserName(@RequestParam int userNumber) {
+    public String getUserName(@Parameter(description = "用户ID # Integer", required = true) @RequestParam int userNumber) {
         if (userNumber == NUMBVALUE1) {
             return "张三丰";
         } else if (userNumber == NUMBVALUE2) {
@@ -80,14 +78,12 @@ public class SayController {
      * @author jerryniu
      * @version 1.0.0
      */
-    @ApiOperation(value = "修改用户密码", notes = "根据用户id修改密码<br>新旧密码不能相同<br>用户ID必须在0与5之间")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "userId", value = "用户ID # Integer", required = true),
-            @ApiImplicitParam(name = "password", value = "旧密码 # String", required = true),
-            @ApiImplicitParam(name = "newPassword", value = "新密码 # String", required = true)
-    })
+    @Operation(summary = "修改用户密码", description = "根据用户id修改密码<br>新旧密码不能相同<br>用户ID必须在0与5之间")
     @PostMapping("/updatePassword")
-    public String updatePassword(int userId, String password, String newPassword) {
+    public String updatePassword(
+            @Parameter(description = "用户ID # Integer", required = true) int userId,
+            @Parameter(description = "旧密码 # String", required = true) String password,
+            @Parameter(description = "新密码 # String", required = true) String newPassword) {
         if (userId <= NUMBVALUE0 || userId > NUMBVALUE5) {
             return "未知的用户";
         }

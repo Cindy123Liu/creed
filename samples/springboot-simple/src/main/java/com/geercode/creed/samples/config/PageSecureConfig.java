@@ -23,12 +23,13 @@ import org.springframework.boot.autoconfigure.AutoConfigureBefore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.autoconfigure.web.ErrorProperties;
-import org.springframework.boot.autoconfigure.web.ResourceProperties;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
+import org.springframework.boot.autoconfigure.web.WebProperties;
 import org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration;
 import org.springframework.boot.autoconfigure.web.servlet.error.AbstractErrorController;
 import org.springframework.boot.autoconfigure.web.servlet.error.ErrorViewResolver;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.web.error.ErrorAttributeOptions;
 import org.springframework.boot.web.servlet.error.ErrorAttributes;
 import org.springframework.boot.web.servlet.error.ErrorController;
 import org.springframework.context.annotation.Bean;
@@ -41,8 +42,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.DispatcherServlet;
 
-import javax.servlet.Servlet;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.Servlet;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Map;
 
@@ -57,7 +58,7 @@ import java.util.Map;
 @ConditionalOnWebApplication
 @ConditionalOnClass({Servlet.class, DispatcherServlet.class})
 @AutoConfigureBefore(WebMvcAutoConfiguration.class)
-@EnableConfigurationProperties(ResourceProperties.class)
+@EnableConfigurationProperties(WebProperties.class)
 public class PageSecureConfig {
     private static final String DEV_PROFILE = "dev";
     private final ServerProperties serverProperties;
@@ -101,16 +102,11 @@ public class PageSecureConfig {
             this.errorProperties = errorProperties;
         }
 
-        @Override
-        public String getErrorPath() {
-            return this.errorProperties.getPath();
-        }
-
         @RequestMapping(produces = {MediaType.APPLICATION_JSON_VALUE})
         @ResponseBody
         public String error(HttpServletRequest request) {
             if (DEV_PROFILE.equals(activeProfile)) {
-                Map<String, Object> body = getErrorAttributes(request, false);
+                Map<String, Object> body = getErrorAttributes(request, ErrorAttributeOptions.defaults());
                 HttpStatus status = getStatus(request);
                 try {
                     return new ObjectMapper().writerWithDefaultPrettyPrinter()

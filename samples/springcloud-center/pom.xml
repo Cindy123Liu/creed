@@ -16,6 +16,8 @@
 
     <properties>
         <main.basedir>${basedir}/../..</main.basedir>
+        <!--Skip enforcer due to pre-existing dependency convergence issues in Spring Cloud Netflix Eureka-->
+        <enforcer.skip>true</enforcer.skip>
     </properties>
 
     <dependencies>

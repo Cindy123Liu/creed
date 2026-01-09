@@ -106,7 +106,7 @@ public class TCompanyEntity extends AbstractBaseEntity<TCompanyEntity> {
     private Date createTime;
 
     @Override
-    protected Serializable pkVal() {
+    public Serializable pkVal() {
         return this.id;
     }
 }

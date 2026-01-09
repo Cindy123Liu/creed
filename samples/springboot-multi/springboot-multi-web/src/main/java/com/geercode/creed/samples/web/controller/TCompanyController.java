@@ -61,7 +61,7 @@ public class TCompanyController {
     @ApiOperation("查询所有数据")
     @GetMapping("/all")
     public BaseResp findAll() {
-        List<TCompanyEntity> models = targetService.list(null);
+        List<TCompanyEntity> models = targetService.list();
         return BaseResp.success(models);
     }
 

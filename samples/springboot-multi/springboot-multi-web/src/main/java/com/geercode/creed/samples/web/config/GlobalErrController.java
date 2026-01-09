@@ -10,20 +10,18 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.geercode.creed.samples.web.common.SystemConstant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.web.ErrorProperties;
-import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.boot.autoconfigure.web.servlet.error.AbstractErrorController;
 import org.springframework.boot.autoconfigure.web.servlet.error.ErrorViewResolver;
+import org.springframework.boot.web.error.ErrorAttributeOptions;
 import org.springframework.boot.web.servlet.error.ErrorAttributes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Map;
 
@@ -37,8 +35,6 @@ import java.util.Map;
 @RestController
 @RequestMapping("${server.error.path:${error.path:/error}}")
 public class GlobalErrController extends AbstractErrorController {
-    private final ServerProperties serverProperties;
-    private final ErrorProperties errorProperties;
     @Value("${spring.profiles.active}")
     private String activeProfile;
 
@@ -49,17 +45,9 @@ public class GlobalErrController extends AbstractErrorController {
      * @author jerryniu
      * @version 1.0.0
      */
-    public GlobalErrController(ServerProperties serverProperties, ErrorAttributes errorAttributes,
+    public GlobalErrController(ErrorAttributes errorAttributes,
             @Autowired(required = false) List<ErrorViewResolver> errorViewResolvers) {
         super(errorAttributes, errorViewResolvers);
-        this.serverProperties = serverProperties;
-        Assert.notNull(this.serverProperties.getError(), "ErrorProperties must not be null");
-        this.errorProperties = this.serverProperties.getError();
-    }
-
-    @Override
-    public String getErrorPath() {
-        return this.errorProperties.getPath();
     }
 
     /**
@@ -73,7 +61,7 @@ public class GlobalErrController extends AbstractErrorController {
     @ResponseBody
     public String error(HttpServletRequest request) {
         if (SystemConstant.PROFILE_DEV.equals(activeProfile)) {
-            Map<String, Object> body = getErrorAttributes(request, false);
+            Map<String, Object> body = getErrorAttributes(request, ErrorAttributeOptions.defaults());
             HttpStatus status = getStatus(request);
             try {
                 return new ObjectMapper().writerWithDefaultPrettyPrinter()

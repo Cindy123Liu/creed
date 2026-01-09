@@ -16,17 +16,12 @@
 
 package com.geercode.creed.samples.config;
 
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.License;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import springfox.documentation.builders.ApiInfoBuilder;
-import springfox.documentation.builders.PathSelectors;
-import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.service.ApiInfo;
-import springfox.documentation.service.Contact;
-import springfox.documentation.spi.DocumentationType;
-import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 /**
  * <p>Description : swagger配置类</p>
@@ -36,7 +31,6 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
  * @version 1.0.0
  */
 @Configuration
-@EnableSwagger2
 public class SwaggerConfig {
 
     public static final String GROUP_NAME = "all";
@@ -50,29 +44,18 @@ public class SwaggerConfig {
      * @version 1.0.0
      */
     @Bean
-    public Docket createRestApi() {
-        return new Docket(DocumentationType.SWAGGER_2)
-                .groupName(GROUP_NAME)
-                .apiInfo(apiInfo())
-                .select()
-                //扫描注解了@ApiOperation的方法生成API接口文档
-                .apis(RequestHandlerSelectors.withMethodAnnotation(ApiOperation.class))
-                //可以根据url路径设置哪些请求加入文档，忽略哪些请求
-                .paths(PathSelectors.any())
-                .build();
-    }
-
-    private ApiInfo apiInfo() {
-        return new ApiInfoBuilder()
-                //设置文档的标题
-                .title("Creed Swagger2 接口文档示例")
-                //设置文档的描述
-                .description("SpringBoot示例 简单网站")
-                //设置文档的版本信息
-                .version(VERSION)
-                //设置文档的联系方式
-                .contact(new Contact("jerryniu", "https://about.me/jerryniu", "huifumanlove@hotmail.com"))
-                .licenseUrl("http://www.apache.org/licenses/LICENSE-2.0")
-                .build();
+    public OpenAPI customOpenAPI() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("Creed Swagger2 接口文档示例")
+                        .description("SpringBoot示例 简单网站")
+                        .version(VERSION)
+                        .contact(new Contact()
+                                .name("jerryniu")
+                                .url("https://about.me/jerryniu")
+                                .email("huifumanlove@hotmail.com"))
+                        .license(new License()
+                                .name("Apache 2.0")
+                                .url("http://www.apache.org/licenses/LICENSE-2.0")));
     }
 }
