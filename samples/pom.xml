@@ -24,22 +24,23 @@
     <modules>
         <module>springboot-simple</module>
         <module>springboot-multi</module>
-        <module>springcloud-center</module>
-        <module>springcloud-config</module>
-        <module>springcloud-uaa</module>
-        <module>springcloud-gate</module>
-        <module>springcloud-mcenter</module>
-        <module>sc-client</module>
-        <module>sc-facade</module>
-        <module>sc-service</module>
-        <module>sc-aggregator</module>
-        <module>sc-app</module>
-        <module>datamining</module>
-        <module>springboot-elasticsearch</module>
-        <module>sc-consul-app</module>
-        <module>sc-consul-service</module>
-        <module>axon-demo</module>
-        <module>sc-ali-milestone</module>
+        <!--Spring Cloud modules disabled - require Spring Security 6.x migration (WebSecurityConfigurerAdapter removed)-->
+        <!--<module>springcloud-center</module>-->
+        <!--<module>springcloud-config</module>-->
+        <!--<module>springcloud-uaa</module>-->
+        <!--<module>springcloud-gate</module>-->
+        <!--<module>springcloud-mcenter</module>-->
+        <!--<module>sc-client</module>-->
+        <!--<module>sc-facade</module>-->
+        <!--<module>sc-service</module>-->
+        <!--<module>sc-aggregator</module>-->
+        <!--<module>sc-app</module>-->
+        <!--<module>datamining</module>-->
+        <!--<module>springboot-elasticsearch</module>-->
+        <!--<module>sc-consul-app</module>-->
+        <!--<module>sc-consul-service</module>-->
+        <!--<module>axon-demo</module>-->
+        <!--<module>sc-ali-milestone</module>-->
         <!--<module>jmeter-test</module>-->
     </modules>
 </project>

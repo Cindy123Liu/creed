@@ -45,8 +45,8 @@
         </dependency>
         <!--Mysql驱动依赖,生成ORM结构需要-->
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
             <scope>test</scope>
         </dependency>
         <!--根据MybatisPlus生成符合公司标准的多模块结构代码-->

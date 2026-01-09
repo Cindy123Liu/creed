@@ -14,5 +14,5 @@ import com.baomidou.mybatisplus.extension.activerecord.Model;
  * @author jerryniu
  * @since 2018-09-25
  */
-public abstract class AbstractBaseEntity<T extends Model> extends Model<T> {
+public abstract class AbstractBaseEntity<T extends AbstractBaseEntity<T>> extends Model<T> {
 }

@@ -57,6 +57,9 @@
                     <ignoredClassPatterns>
                         <ignoredClassPattern>^(org.aspectj.*)$</ignoredClassPattern>
                     </ignoredClassPatterns>
+                    <ignoredResourcePatterns>
+                        <ignoredResourcePattern>LICENSE-AspectJ.html</ignoredResourcePattern>
+                    </ignoredResourcePatterns>
                 </configuration>
             </plugin>
         </plugins>
